@@ -1,0 +1,40 @@
+project_id = "trove-v1"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3001"
+additional_redirect_urls = [
+  "https://usetrove.app",
+  "trove://auth"
+]
+jwt_expiry = 3600
+enable_signup = true
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.create-checkout-session]
+verify_jwt = false
+
+[functions.portal-cancel-refund]
+verify_jwt = false
+
+[functions.send-prebilling-reminder]
+verify_jwt = false
+
+[functions.auth-token]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true

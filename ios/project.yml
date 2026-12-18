@@ -1,0 +1,75 @@
+name: Trove
+options:
+  bundleIdPrefix: com.trove
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  SharedCore:
+    path: SharedCore
+targets:
+  TroveApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: TroveApp
+    dependencies:
+      - package: SharedCore
+      - target: DeviceActivityMonitorExtension
+      - target: ShieldConfigurationExtension
+      - target: ShieldActionExtension
+      - target: TroveWidgetExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trove.app
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_ENTITLEMENTS: Trove.entitlements
+    info:
+      path: TroveApp/Info.plist
+  DeviceActivityMonitorExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DeviceActivityMonitorExtension
+    dependencies:
+      - package: SharedCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trove.app.device-activity-monitor
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_ENTITLEMENTS: Trove.entitlements
+  ShieldConfigurationExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShieldConfigurationExtension
+    dependencies:
+      - package: SharedCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trove.app.shield-configuration
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_ENTITLEMENTS: Trove.entitlements
+  ShieldActionExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShieldActionExtension
+    dependencies:
+      - package: SharedCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trove.app.shield-action
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_ENTITLEMENTS: Trove.entitlements
+  TroveWidgetExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: TroveWidgetExtension
+    dependencies:
+      - package: SharedCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.trove.app.widget
+        SWIFT_VERSION: "5.9"
+        CODE_SIGN_ENTITLEMENTS: Trove.entitlements

@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "TEAMID.com.trove.app",
+        "paths": ["/welcome", "/welcome/*", "/manage", "/manage/*"]
+      }
+    ]
+  }
+}

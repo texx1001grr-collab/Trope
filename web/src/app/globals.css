@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --trove-forest: #182C22;
+  --trove-forest-hover: #112119;
+  --trove-ivory: #F6F3EC;
+  --trove-paper: #FBF9F4;
+  --trove-stone: #ECE6DA;
+  --trove-sage: #6D9D81;
+  --trove-amber: #D8A964;
+  --trove-charcoal: #1A1D1B;
+  --trove-muted: #5C625B;
+  --trove-border: #DDD6C9;
+  --trove-danger: #9B4438;
+}
+
+body {
+  background-color: var(--trove-ivory);
+  color: var(--trove-charcoal);
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.trove-shadow-soft {
+  box-shadow:
+    0 1px 2px rgba(24, 44, 34, 0.04),
+    0 10px 28px -12px rgba(24, 44, 34, 0.08);
+}
+
+@keyframes troveStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-trove-step {
+  animation: troveStepIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-trove-step {
+    animation: none !important;
+  }
+}

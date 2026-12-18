@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  /* Trove — Expressive Consumer Identity (TikTok × Instagram × YouTube × Google One × ChatGPT) */
+  --trove-ink: #191C2B;
+  --trove-blue: #596CFF;
+  --trove-blue-hover: #4558EB;
+  --trove-coral: #FF705F;
+  --trove-coral-ink: #B33122;
+  --trove-lime: #D8F36A;
+  --trove-lime-ink: #2A3D08;
+  --trove-lilac: #B9A7FF;
+  --trove-lilac-ink: #31236B;
+  --trove-mint: #7BD8B5;
+  --trove-mint-ink: #104935;
+  --trove-warm-white: #F7F6F2;
+  --trove-pure-white: #FFFFFF;
+  --trove-secondary: #777986;
+  --trove-hairline: #E6E4DD;
+  --trove-surface-soft: #EFEDE6;
+  --trove-danger: #D93E30;
+
+  /* Motion Curves */
+  --ease-trove: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--trove-warm-white);
+  color: var(--trove-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Crisp iOS-style tabular numerals — never monospace/crypto-like */
+.font-num,
+.font-mono-num {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+.trove-surface {
+  background-color: var(--trove-pure-white);
+  border: 1px solid var(--trove-hairline);
+}
+
+.trove-shadow-subtle {
+  box-shadow: 0 2px 12px rgba(25, 28, 43, 0.04);
+}
+
+.trove-shadow-ink {
+  box-shadow: 0 18px 40px -18px rgba(25, 28, 43, 0.35);
+}
+
+@keyframes troveFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes troveJarWave {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-7px);
+  }
+}
+
+.animate-trove-step {
+  animation: troveFadeUp 220ms var(--ease-trove) both;
+}
+
+.animate-jar-wave {
+  animation: troveJarWave 4.2s ease-in-out infinite;
+}
+
+/* Desktop-only hover polish — never triggers sticky hover on touch screens */
+@media (hover: hover) and (pointer: fine) {
+  .trove-hover-lift {
+    transition: transform 180ms var(--ease-trove), box-shadow 180ms var(--ease-trove), border-color 180ms var(--ease-trove);
+  }
+  .trove-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -12px rgba(25, 28, 43, 0.14);
+  }
+
+  .trove-hover-row {
+    transition: background-color 160ms var(--ease-trove), transform 160ms var(--ease-trove);
+  }
+  .trove-hover-row:hover {
+    background-color: #F7F6F2;
+  }
+
+  .trove-hover-actions {
+    opacity: 0.72;
+    transition: opacity 150ms var(--ease-trove);
+  }
+  .group:hover .trove-hover-actions,
+  .group:focus-within .trove-hover-actions {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-trove-step,
+  .animate-jar-wave {
+    animation: none !important;
+  }
+  .trove-hover-lift,
+  .trove-hover-row {
+    transition: none !important;
+    transform: none !important;
+  }
+}
